@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOKER — Кофейня на Пашковской, 79 | Краснодар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f9f1e4;
+      --paper: #fffaf2;
+      --ink: #261b14;
+      --muted: #6e594b;
+      --red: #c43b2b;
+      --amber: #d9822b;
+      --cream: #f4dcb4;
+      --line: #3b281c;
+      --stage-bg: #f5dfb8;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Golos Text", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(235, 178, 108, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(217, 130, 43, 0.14), transparent 46%);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a, button { cursor: pointer; }
+    img {
+      filter: sepia(0.08) saturate(1.12) contrast(1.02);
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Тёплая бегущая строка */
+    .ticker {
+      background: var(--ink);
+      color: #f9ebd4;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1.5px solid var(--line);
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 32px;
+      animation: marquee 28s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Навигация */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(249, 241, 228, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--line);
+    }
+    .nav {
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      font-family: "Unbounded", sans-serif;
+      font-weight: 900; font-size: 1.25rem; letter-spacing: 0.08em;
+      text-decoration: none; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .brand-plate {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--paper); border: 3.5px solid var(--red);
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink);
+      font-weight: 600; font-size: 0.94rem;
+      padding: 4px 0; position: relative;
+    }
+    .nav-links a.active::after, .nav-links a:hover::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+      height: 2px; background: var(--red);
+    }
+    .order-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700; font-size: 0.85rem;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--red); color: #fffaf2;
+      border: 1.5px solid var(--line);
+      box-shadow: 3px 3px 0 var(--line);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s var(--spring), box-shadow 0.2s ease;
+    }
+    .order-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--line); }
+    .order-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+
+    .burger {
+      display: none; width: 42px; height: 42px; border-radius: 12px;
+      background: var(--paper); border: 1.5px solid var(--line);
+      align-items: center; justify-content: center; color: var(--ink);
+    }
+    .m-menu {
+      display: none; flex-direction: column; gap: 14px;
+      padding: 18px 20px 22px; background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+    }
+    .m-menu.open { display: flex; }
+    .m-menu a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.05rem; }
+
+    /* Главная тёплая витрина */
+    .hero {
+      padding: 34px 0 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .hero-stage {
+      background: var(--stage-bg);
+      border: 1.5px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 6px 6px 0 var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: background-color 0.55s var(--ease);
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--paper); border: 1.5px solid var(--line);
+      margin-bottom: 18px; width: fit-content;
+    }
+    .stage-body {
+      transition: opacity 0.24s ease, transform 0.36s var(--spring);
+    }
+    .stage-body.fade { opacity: 0; transform: translateY(8px); }
+    h1 {
+      font-family: "Unbounded", sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.85rem, 3.6vw, 2.95rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .stage-desc {
+      font-size: 1.05rem; color: var(--ink); max-width: 500px; margin-bottom: 16px;
+    }
+    .stage-specs {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem; font-weight: 700;
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(255, 250, 242, 0.78);
+      border: 1px dashed var(--line);
+      display: inline-block; margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-main {
+      padding: 14px 24px; border-radius: 999px;
+      background: var(--ink); color: var(--paper);
+      font-weight: 700; font-size: 0.95rem;
+      border: 1.5px solid var(--line);
+      transition: transform 0.2s var(--spring), background-color 0.2s ease;
+    }
+    .btn-main:hover { background: var(--red); transform: translateY(-2px); }
+    .btn-main:active { transform: scale(0.96); }
+    .btn-sec {
+      padding: 13px 22px; border-radius: 999px;
+      background: var(--paper); color: var(--ink);
+      font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      border: 1.5px solid var(--line);
+    }
+    .btn-sec:hover { background: #fff; }
+
+    /* Табы-напитки */
+    .drink-tabs {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .d-tab {
+      font-family: "Golos Text", sans-serif;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--paper); color: var(--ink);
+      border: 1.5px solid var(--line);
+      font-size: 0.86rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s var(--spring), background-color 0.2s ease;
+    }
+    .d-tab:hover { transform: translateY(-2px); }
+    .d-tab.active {
+      background: var(--ink); color: var(--paper);
+    }
+    .d-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(59, 40, 28, 0.35); }
+
+    /* Правая колонка с фото и тёплым свечением */
+    .hero-photo-box {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      box-shadow: 6px 6px 0 var(--line);
+      background: var(--paper);
+      min-height: 440px;
+    }
+    .hero-photo-box::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 214, 153, 0.24), transparent 70%);
+    }
+    .hero-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-stamp {
+      position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 2;
+      background: rgba(255, 250, 242, 0.94);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 700;
+    }
+
+    /* Трио карточек */
+    .section { padding: 36px 0 56px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 24px;
+    }
+    h2 {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      font-weight: 800; line-height: 1.15;
+    }
+    .trio-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    }
+    .trio-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 5px 5px 0 var(--line);
+      display: flex; flex-direction: column;
+      transition: transform 0.25s var(--spring);
+    }
+    .trio-card:hover { transform: translateY(-4px); }
+    .trio-img { height: 240px; overflow: hidden; border-bottom: 1.5px solid var(--line); position: relative; }
+    .trio-img img { width: 100%; height: 100%; object-fit: cover; }
+    .trio-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .trio-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem; font-weight: 700; color: var(--red); text-transform: uppercase;
+    }
+    .trio-body h3 { font-size: 1.18rem; font-weight: 700; margin: 4px 0 8px; }
+    .trio-body p { color: var(--muted); font-size: 0.93rem; }
+    .trio-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem; font-weight: 700; color: var(--ink);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .trio-link:hover { color: var(--red); }
+
+    /* Модалка-чек предзаказа */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(38, 27, 20, 0.55); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .receipt {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 8px 8px 0 var(--line);
+      padding: 26px;
+      width: 100%; max-width: 440px;
+    }
+    .rec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1.5px dashed var(--line); margin-bottom: 16px;
+    }
+    .rec-title { font-family: "Unbounded", sans-serif; font-size: 1.15rem; font-weight: 800; }
+    .rec-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid var(--line); background: var(--bg);
+      display: inline-flex; align-items: center; justify-content: center; color: var(--ink);
+    }
+    .cart-list { display: grid; gap: 10px; max-height: 250px; overflow-y: auto; margin-bottom: 16px; }
+    .cart-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 14px;
+      background: var(--bg); border: 1px solid rgba(59, 40, 28, 0.16);
+    }
+    .qty-box { display: flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", monospace; }
+    .qty-box button {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1.5px solid var(--line); background: var(--paper); font-weight: 700; color: var(--ink);
+    }
+    .note-input {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1.5px solid var(--line); background: #fffdf9;
+      font-family: "Golos Text", sans-serif; font-size: 0.94rem; margin-bottom: 14px; color: var(--ink);
+    }
+    .rec-total {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 1.15rem; font-weight: 700;
+      padding-top: 12px; border-top: 1.5px dashed var(--line); margin-bottom: 16px;
+    }
+
+    footer {
+      border-top: 1.5px solid var(--line);
+      background: var(--paper);
+      padding: 28px 0; font-size: 0.9rem; color: var(--muted);
+    }
+    .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 920px) {
+      .hero, .trio-grid { grid-template-columns: 1fr; }
+      .hero-photo-box { min-height: 340px; }
+      .nav-links { display: none; }
+      .burger { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>BOOKER • ПАШКОВСКАЯ, 79</span>
+      <span>•</span>
+      <span>КУБАНСКИЙ РАФ С МАСЛОМ С СЕННОГО РЫНКА</span>
+      <span>•</span>
+      <span>NEW TENNIS SEASON</span>
+      <span>•</span>
+      <span>СЫРНЫЕ ВАФЛИ НА 70% ИЗ СЫРА</span>
+      <span>•</span>
+      <span>ОТКРЫТО ДО 22:00</span>
+      <span>•</span>
+      <span>BOOKER • ПАШКОВСКАЯ, 79</span>
+      <span>•</span>
+      <span>КУБАНСКИЙ РАФ С МАСЛОМ С СЕННОГО РЫНКА</span>
+      <span>•</span>
+      <span>NEW TENNIS SEASON</span>
+      <span>•</span>
+      <span>СЫРНЫЕ ВАФЛИ НА 70% ИЗ СЫРА</span>
+      <span>•</span>
+      <span>ОТКРЫТО ДО 22:00</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand"><span class="brand-plate"></span>BOOKER</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Витрина</a></li>
+        <li><a href="menu.html">Меню (21)</a></li>
+        <li><a href="atmosphere.html">Кофейня</a></li>
+        <li><a href="contacts.html">Пашковская, 79</a></li>
+      </ul>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="order-btn" type="button" onclick="openCart()">
+          <span>ЧЕК: <span id="cart-count">0</span></span>
+        </button>
+        <button class="burger" type="button" aria-label="Меню" onclick="document.getElementById('m-menu').classList.toggle('open')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="m-menu" id="m-menu">
+      <a href="index.html">Витрина напитков</a>
+      <a href="menu.html">Всё меню (21 позиция)</a>
+      <a href="atmosphere.html">Интерьер и подача</a>
+      <a href="contacts.html">Пашковская, 79</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-stage" id="hero-stage">
+        <div class="stage-body" id="stage-body">
+          <div class="kicker" id="st-cat">Авторские напитки</div>
+          <h1 id="st-title">Кубанский раф</h1>
+          <p class="stage-desc" id="st-desc">С фермерским кукурузным маслом с Сенного рынка и жареными семечками.</p>
+          <div class="stage-specs" id="st-specs">250 мл • 380 ₽</div>
+          <div class="hero-actions">
+            <button type="button" class="btn-main" id="st-add">В предзаказ — 380 ₽</button>
+            <a href="menu.html" class="btn-sec">Всё меню (21)</a>
+          </div>
+        </div>
+
+        <div class="drink-tabs" id="drink-tabs" aria-label="Выбор напитка"></div>
+      </div>
+
+      <div class="hero-photo-box">
+        <img src="bar.webp" alt="Барная стойка кофейни Booker на Пашковской, 79" />
+        <div class="photo-stamp">
+          <span>ПАШКОВСКАЯ, 79</span>
+          <span>ДО 22:00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>Зачем заходят в Booker</h2>
+        <a href="menu.html" class="trio-link">Открыть все 21 позицию →</a>
+      </div>
+
+      <div class="trio-grid">
+        <article class="trio-card">
+          <div class="trio-img"><img src="bar.webp" alt="Барная стойка Booker" /></div>
+          <div class="trio-body">
+            <div>
+              <span class="trio-tag">Авторская карта</span>
+              <h3>Локальные вкусы и спешлы</h3>
+              <p>Кубанский раф с маслом с Сенного рынка, гранатовый колд брю и смородиновый эспрессо-крем от Симона.</p>
+            </div>
+            <a href="menu.html#tennis" class="trio-link">Смотреть напитки →</a>
+          </div>
+        </article>
+
+        <article class="trio-card">
+          <div class="trio-img"><img src="waffle.webp" alt="Вафли и сырники Booker" /></div>
+          <div class="trio-body">
+            <div>
+              <span class="trio-tag">Сытное и сладкое</span>
+              <h3>Сырные и льежские вафли</h3>
+              <p>Сырные вафли на 70% из сыра с томатным соусом или прошутто, льежская со смородиновым силтом и сырники от Сударушки.</p>
+            </div>
+            <a href="menu.html#food" class="trio-link">Раздел «Еда» →</a>
+          </div>
+        </article>
+
+        <article class="trio-card">
+          <div class="trio-img"><img src="hall.webp" alt="Зал кофейни Booker" /></div>
+          <div class="trio-body">
+            <div>
+              <span class="trio-tag">Центр Краснодара</span>
+              <h3>Тёплый зал на Пашковской</h3>
+              <p>Круглый деревянный стол, винтажные стулья и спокойный свет до десяти вечера.</p>
+            </div>
+            <a href="contacts.html" class="trio-link">Как дойти →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeCart()">
+    <div class="receipt">
+      <div class="rec-head">
+        <span class="rec-title">ЧЕК BOOKER</span>
+        <button class="rec-close" type="button" aria-label="Закрыть" onclick="closeCart()">✕</button>
+      </div>
+      <div class="cart-list" id="cart-list"></div>
+      <input type="text" class="note-input" id="pickup-note" placeholder="Во сколько заберёте (например: через 15 мин)" />
+      <div class="rec-total">
+        <span>ИТОГО</span>
+        <span id="cart-total">0 ₽</span>
+      </div>
+      <a id="tg-order-btn" href="#" target="_blank" class="order-btn" style="width:100%; justify-content:center; text-decoration:none; padding:14px;">
+        ОТПРАВИТЬ В TELEGRAM
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>BOOKER</strong> • г. Краснодар, Пашковская ул., 79 • Открыто до 22:00</div>
+      <div>Телефон / Telegram / WhatsApp: +7 (964) 919-66-11</div>
+    </div>
+  </footer>
+
+  <script>
+    const drinks = [
+      {
+        id: "kuban",
+        cat: "Авторские напитки",
+        name: "Кубанский раф",
+        desc: "С фермерским кукурузным маслом с Сенного рынка и жареными семечками.",
+        specs: "250 мл • 380 ₽",
+        price: 380,
+        bg: "#f5dfb8",
+        dot: "#e09f3e"
+      },
+      {
+        id: "pomegranate",
+        cat: "New Tennis Season",
+        name: "Гранатовый колд брю",
+        desc: "Освежающий и супер тонизирующий напиток на основе кофе холодного заваривания и свежевыжатого гранатового сока с Сенного рынка.",
+        specs: "Сезонный спешл • 410 ₽",
+        price: 410,
+        bg: "#f5cdc4",
+        dot: "#c43b2b"
+      },
+      {
+        id: "cocoa",
+        cat: "Авторские напитки",
+        name: "Какао — Тот самый батончик",
+        desc: "С эспрессо, сливками, арахисовой пастой, шоколадом и вафельной крошкой.",
+        specs: "250 мл • 410 ₽",
+        price: 410,
+        bg: "#ebd2b7",
+        dot: "#8f5834"
+      },
+      {
+        id: "pistachio",
+        cat: "Авторские напитки",
+        name: "Фисташковый латте",
+        desc: "С чёрной солью.",
+        specs: "250 мл • 380 ₽",
+        price: 380,
+        bg: "#dfebd0",
+        dot: "#749e52"
+      },
+      {
+        id: "apricot",
+        cat: "New Tennis Season",
+        name: "На солнце спел",
+        desc: "Освежающий напиток на основе молочного улуна и пюре из армянских абрикосов с нежной пенкой из ягод вишни.",
+        specs: "Сезонный спешл • 380 ₽",
+        price: 380,
+        bg: "#f7d9b6",
+        dot: "#d97b29"
+      }
+    ];
+
+    let activeDrink = drinks[0];
+    const tabsBox = document.getElementById("drink-tabs");
+    const bodyEl = document.getElementById("stage-body");
+
+    function setDrink(item) {
+      if (item.id === activeDrink.id) return;
+      activeDrink = item;
+      document.getElementById("hero-stage").style.backgroundColor = item.bg;
+      bodyEl.classList.add("fade");
+
+      document.querySelectorAll(".d-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.id === item.id);
+      });
+
+      setTimeout(() => {
+        document.getElementById("st-cat").textContent = item.cat;
+        document.getElementById("st-title").textContent = item.name;
+        document.getElementById("st-desc").textContent = item.desc;
+        document.getElementById("st-specs").textContent = item.specs;
+        document.getElementById("st-add").textContent = `В предзаказ — ${item.price} ₽`;
+        bodyEl.classList.remove("fade");
+      }, 160);
+    }
+
+    drinks.forEach((d, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "d-tab" + (idx === 0 ? " active" : "");
+      btn.dataset.id = d.id;
+      btn.innerHTML = `<span class="d-dot" style="background:${d.dot};"></span><span>${d.name}</span>`;
+      btn.addEventListener("click", () => setDrink(d));
+      tabsBox.appendChild(btn);
+    });
+
+    function getCart() { return JSON.parse(localStorage.getItem("booker_cart") || "[]"); }
+    function saveCart(c) { localStorage.setItem("booker_cart", JSON.stringify(c)); renderCart(); }
+    function addToCart(name, price) {
+      const c = getCart();
+      const found = c.find(x => x.name === name);
+      if (found) found.qty++;
+      else c.push({ name, price, qty: 1 });
+      saveCart(c);
+    }
+
+    document.getElementById("st-add").addEventListener("click", () => {
+      addToCart(activeDrink.name, activeDrink.price);
+      openCart();
+    });
+
+    function renderCart() {
+      const c = getCart();
+      const qty = c.reduce((s, x) => s + x.qty, 0);
+      const sum = c.reduce((s, x) => s + x.price * x.qty, 0);
+      document.getElementById("cart-count").textContent = qty;
+      document.getElementById("cart-total").textContent = `${sum.toLocaleString("ru-RU")} ₽`;
+
+      const list = document.getElementById("cart-list");
+      if (!c.length) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:14px 0;">Чек пока пустой — добавьте напиток или вафлю</p>`;
+        document.getElementById("tg-order-btn").href = "https://t.me/+79649196611";
+        return;
+      }
+
+      list.innerHTML = c.map((item, i) => `
+        <div class="cart-row">
+          <div>
+            <div style="font-weight:700;">${item.name}</div>
+            <div style="font-size:0.82rem; color:var(--muted); font-family:'JetBrains Mono',monospace;">${item.price} ₽ × ${item.qty}</div>
+          </div>
+          <div class="qty-box">
+            <button type="button" onclick="changeQty(${i}, -1)">−</button>
+            <strong>${item.qty}</strong>
+            <button type="button" onclick="changeQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      updateTgLink();
+    }
+
+    function changeQty(i, delta) {
+      const c = getCart();
+      c[i].qty += delta;
+      if (c[i].qty <= 0) c.splice(i, 1);
+      saveCart(c);
+    }
+
+    function updateTgLink() {
+      const c = getCart();
+      if (!c.length) return;
+      const sum = c.reduce((s, x) => s + x.price * x.qty, 0);
+      const lines = c.map(x => `• ${x.name} × ${x.qty} (${x.price * x.qty} ₽)`).join("\n");
+      const note = document.getElementById("pickup-note").value.trim();
+      const msg = encodeURIComponent(
+        `Добрый день! Предзаказ в Booker (Пашковская, 79):\n${lines}\nИтого: ${sum} ₽` +
+        (note ? `\nКомментарий: ${note}` : "")
+      );
+      document.getElementById("tg-order-btn").href = `https://t.me/+79649196611?text=${msg}`;
+    }
+
+    document.getElementById("pickup-note").addEventListener("input", updateTgLink);
+    function openCart() { renderCart(); document.getElementById("modal-bg").classList.add("open"); }
+    function closeCart() { document.getElementById("modal-bg").classList.remove("open"); }
+    renderCart();
+  </script>
+</body>
+</html>
