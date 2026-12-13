@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOOKER — Кофейня на Пашковской, 79 | Краснодар</title>
+  <title>BOOKER — Кофейня в Краснодаре | Октябрьская, 91 и Пашковская, 79</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet" />
@@ -119,7 +119,7 @@
     .m-menu.open { display: flex; }
     .m-menu a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.05rem; }
 
-    /* Главная тёплая витрина */
+    /* Главная витрина */
     .hero {
       padding: 34px 0 44px;
       display: grid;
@@ -207,7 +207,7 @@
     }
     .d-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(59, 40, 28, 0.35); }
 
-    /* Правая колонка с фото и тёплым свечением */
+    /* Правая колонка с фото */
     .hero-photo-box {
       position: relative;
       border-radius: 28px;
@@ -337,7 +337,7 @@
 <body>
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>BOOKER • ПАШКОВСКАЯ, 79</span>
+      <span>BOOKER • ОКТЯБРЬСКАЯ, 91 И ПАШКОВСКАЯ, 79</span>
       <span>•</span>
       <span>КУБАНСКИЙ РАФ С МАСЛОМ С СЕННОГО РЫНКА</span>
       <span>•</span>
@@ -345,9 +345,9 @@
       <span>•</span>
       <span>СЫРНЫЕ ВАФЛИ НА 70% ИЗ СЫРА</span>
       <span>•</span>
-      <span>ОТКРЫТО ДО 22:00</span>
+      <span>+7 (960) 478-41-32</span>
       <span>•</span>
-      <span>BOOKER • ПАШКОВСКАЯ, 79</span>
+      <span>BOOKER • ОКТЯБРЬСКАЯ, 91 И ПАШКОВСКАЯ, 79</span>
       <span>•</span>
       <span>КУБАНСКИЙ РАФ С МАСЛОМ С СЕННОГО РЫНКА</span>
       <span>•</span>
@@ -355,7 +355,7 @@
       <span>•</span>
       <span>СЫРНЫЕ ВАФЛИ НА 70% ИЗ СЫРА</span>
       <span>•</span>
-      <span>ОТКРЫТО ДО 22:00</span>
+      <span>+7 (960) 478-41-32</span>
     </div>
   </div>
 
@@ -366,7 +366,7 @@
         <li><a href="index.html" class="active">Витрина</a></li>
         <li><a href="menu.html">Меню (21)</a></li>
         <li><a href="atmosphere.html">Кофейня</a></li>
-        <li><a href="contacts.html">Пашковская, 79</a></li>
+        <li><a href="contacts.html">Адреса и контакты</a></li>
       </ul>
       <div style="display:flex; gap:10px; align-items:center;">
         <button class="order-btn" type="button" onclick="openCart()">
@@ -381,7 +381,7 @@
       <a href="index.html">Витрина напитков</a>
       <a href="menu.html">Всё меню (21 позиция)</a>
       <a href="atmosphere.html">Интерьер и подача</a>
-      <a href="contacts.html">Пашковская, 79</a>
+      <a href="contacts.html">Адреса и контакты</a>
     </div>
   </header>
 
@@ -403,10 +403,10 @@
       </div>
 
       <div class="hero-photo-box">
-        <img src="bar.webp" alt="Барная стойка кофейни Booker на Пашковской, 79" />
+        <img src="bar.webp" alt="Барная стойка кофейни Booker в Краснодаре" />
         <div class="photo-stamp">
-          <span>ПАШКОВСКАЯ, 79</span>
-          <span>ДО 22:00</span>
+          <span>ОКТЯБРЬСКАЯ, 91 • ПАШКОВСКАЯ, 79</span>
+          <span>5,0 ★</span>
         </div>
       </div>
     </section>
@@ -447,10 +447,10 @@
           <div class="trio-body">
             <div>
               <span class="trio-tag">Центр Краснодара</span>
-              <h3>Тёплый зал на Пашковской</h3>
-              <p>Круглый деревянный стол, винтажные стулья и спокойный свет до десяти вечера.</p>
+              <h3>Две точки в центре</h3>
+              <p>Октябрьская ул., 91 (открыто до 21:00) и Пашковская ул., 79 (открыто до 22:00).</p>
             </div>
-            <a href="contacts.html" class="trio-link">Как дойти →</a>
+            <a href="contacts.html" class="trio-link">Адреса и карта →</a>
           </div>
         </article>
       </div>
@@ -464,12 +464,12 @@
         <button class="rec-close" type="button" aria-label="Закрыть" onclick="closeCart()">✕</button>
       </div>
       <div class="cart-list" id="cart-list"></div>
-      <input type="text" class="note-input" id="pickup-note" placeholder="Во сколько заберёте (например: через 15 мин)" />
+      <input type="text" class="note-input" id="pickup-note" placeholder="Укажите кофейню (Октябрьская / Пашковская) и время" />
       <div class="rec-total">
         <span>ИТОГО</span>
         <span id="cart-total">0 ₽</span>
       </div>
-      <a id="tg-order-btn" href="#" target="_blank" class="order-btn" style="width:100%; justify-content:center; text-decoration:none; padding:14px;">
+      <a id="tg-order-btn" href="https://t.me/+79604784132" target="_blank" class="order-btn" style="width:100%; justify-content:center; text-decoration:none; padding:14px;">
         ОТПРАВИТЬ В TELEGRAM
       </a>
     </div>
@@ -477,8 +477,8 @@
 
   <footer>
     <div class="container foot-inner">
-      <div><strong>BOOKER</strong> • г. Краснодар, Пашковская ул., 79 • Открыто до 22:00</div>
-      <div>Телефон / Telegram / WhatsApp: +7 (964) 919-66-11</div>
+      <div><strong>BOOKER</strong> • Краснодар: Октябрьская ул., 91 (до 21:00) • Пашковская ул., 79 (до 22:00)</div>
+      <div>Телефон / Telegram: +7 (960) 478-41-32</div>
     </div>
   </footer>
 
@@ -595,7 +595,7 @@
       const list = document.getElementById("cart-list");
       if (!c.length) {
         list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:14px 0;">Чек пока пустой — добавьте напиток или вафлю</p>`;
-        document.getElementById("tg-order-btn").href = "https://t.me/+79649196611";
+        document.getElementById("tg-order-btn").href = "https://t.me/+79604784132";
         return;
       }
 
@@ -629,10 +629,10 @@
       const lines = c.map(x => `• ${x.name} × ${x.qty} (${x.price * x.qty} ₽)`).join("\n");
       const note = document.getElementById("pickup-note").value.trim();
       const msg = encodeURIComponent(
-        `Добрый день! Предзаказ в Booker (Пашковская, 79):\n${lines}\nИтого: ${sum} ₽` +
+        `Добрый день! Предзаказ в Booker:\n${lines}\nИтого: ${sum} ₽` +
         (note ? `\nКомментарий: ${note}` : "")
       );
-      document.getElementById("tg-order-btn").href = `https://t.me/+79649196611?text=${msg}`;
+      document.getElementById("tg-order-btn").href = `https://t.me/+79604784132?text=${msg}`;
     }
 
     document.getElementById("pickup-note").addEventListener("input", updateTgLink);
